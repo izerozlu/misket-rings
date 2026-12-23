@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: |cffff9900OPie|r: MisketRings - Food and Camping Rings
+## Notes: Fills OPie rings with your best food, best drink, a nested ring of all buff food, and a Camping ring with campfire kits and camp features. Bind a key to each ring in the OPie settings.
+## Version: 1.0.0
+## IconTexture: Interface\Icons\INV_Misc_Food_01
+## Dependencies: OPie
+## SavedVariables: MisketRingsDB
+
+MisketRings.lua
