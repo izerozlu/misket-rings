@@ -27,7 +27,7 @@ MisketRings never uses items itself. OPie handles opening the rings, picking sli
 
 ## Installation
 
-1. Copy the `MisketRings` folder into `Interface/AddOns`.
+1. Copy the `MisketRings` folder into `Interface/AddOns`, or extract `MisketRings.zip` there.
 2. Enable the addon in the in-game addon list and `/reload`.
 3. Bind keys to each ring in **Options > AddOns > OPie > Ring Bindings**.
 
@@ -46,5 +46,21 @@ MisketRings never uses items itself. OPie handles opening the rings, picking sli
 | `MisketRings.toc` | Addon metadata (`Interface: 16001`, depends on OPie, SavedVariables `MisketRingsDB`). |
 | `MisketRings.lua` | The entire addon in a single file. |
 | `AGENTS.md` | Development notes and design decisions. |
+| `build.mjs` | Development tooling — bumps the version in the `.toc` and builds the publish archive (`node build.mjs`). |
+| `MisketRings.zip` | Publish archive containing only the `.toc` and `.lua` inside a `MisketRings/` folder. |
 
-There is no build step and no test suite. Verify changes in-game with `/reload`, `/misket`, and `/misket debug`.
+## Development
+
+Requires Node to run the build script. Run from anywhere; paths resolve relative to the addon folder:
+
+```sh
+node build.mjs               # bump patch and build
+node build.mjs minor         # bump minor
+node build.mjs major         # bump major
+node build.mjs --to 1.2.0    # set an exact version
+node build.mjs --dry-run     # preview the version change
+```
+
+The script bumps `## Version:` in the `.toc`, rebuilds `MisketRings.zip` from scratch, and verifies the archive contains only `MisketRings.toc` and `MisketRings.lua` under a `MisketRings/` folder. Development docs, the build script, git metadata, and the previous archive are excluded.
+
+There is no test suite. Verify changes in-game with `/reload`, `/misket`, and `/misket debug`.

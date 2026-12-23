@@ -22,11 +22,28 @@ slices, and using items. The user binds keys in OPie's settings
 | --- | --- |
 | `MisketRings.toc` | Addon metadata. Depends on OPie, one SavedVariable: `MisketRingsDB`. |
 | `MisketRings.lua` | The entire addon (~930 lines, single file by design). |
+| `build.mjs` | Dev tooling — bumps the version in the `.toc` and builds the publish archive (`node build.mjs`). |
+| `MisketRings.zip` | The publish archive — rebuilt before each release, always kept in this folder. |
 | `AGENTS.md` | This guide. |
 
-There is no build system, no tests, and no git repo. Verification is in-game:
+There are no tests. Publishing uses `node build.mjs` (see Publishing below). Verification is in-game:
 `/reload`, then `/misket` (status) and `/misket debug [name-or-id]` (per-item
 classification dump). A Lua syntax check (`luac -p`) is useful if available.
+
+## Publishing
+
+Use the build script (requires Node; run it from anywhere — paths resolve relative to the addon folder):
+
+```sh
+node build.mjs               # bump patch (1.0.0 -> 1.0.1) and build
+node build.mjs patch         # same as above
+node build.mjs minor         # bump minor (1.0.0 -> 1.1.0)
+node build.mjs major         # bump major (1.0.0 -> 2.0.0)
+node build.mjs --to 1.2.0    # set an exact version (no bump)
+node build.mjs --dry-run     # preview the version change, write nothing
+```
+
+It bumps `## Version:` in the `.toc`, rebuilds `MisketRings.zip` from scratch, and verifies the archive contains exactly `MisketRings.toc` and `MisketRings.lua` under a `MisketRings/` folder, with the zipped `.toc` carrying the new version. Development docs, `build.mjs`, git metadata, and the previous archive stay out of the zip. Upload the resulting `MisketRings.zip` to the addon publishing site.
 
 ## Layout of MisketRings.lua (top to bottom)
 
