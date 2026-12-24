@@ -1,0 +1,5 @@
+# Built release archives (kept locally, uploaded to CurseForge)
+*.zip
+
+# macOS
+.DS_Store
