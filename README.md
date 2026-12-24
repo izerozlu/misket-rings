@@ -1,6 +1,6 @@
 # MisketRings
 
-An OPie companion addon for the **WoW: Forever** client (Interface 16001). It keeps three OPie rings in sync with what is actually in your bags.
+An OPie companion addon for the **WoW: Forever** client (Interface 16002). It keeps three OPie rings in sync with what is actually in your bags.
 
 MisketRings never uses items itself. OPie handles opening the rings, picking slices, and using items.
 
@@ -43,7 +43,7 @@ MisketRings never uses items itself. OPie handles opening the rings, picking sli
 
 | File | Purpose |
 | --- | --- |
-| `MisketRings.toc` | Addon metadata (`Interface: 16001`, depends on OPie, SavedVariables `MisketRingsDB`). |
+| `MisketRings.toc` | Addon metadata (`Interface: 16002`, depends on OPie, SavedVariables `MisketRingsDB`). |
 | `MisketRings.lua` | The entire addon in a single file. |
 | `AGENTS.md` | Development notes and design decisions. |
 | `build.mjs` | Development tooling — bumps the version in the `.toc` and builds the publish archive (`node build.mjs`). |

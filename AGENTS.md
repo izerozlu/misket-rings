@@ -3,7 +3,7 @@
 ## Overall goal
 
 MisketRings is a companion addon for **OPie** on the **WoW Forever** client
-(a custom Classic-era client, TOC Interface 16001). It keeps three OPie rings
+(a custom Classic-era client, TOC Interface 16002). It keeps three OPie rings
 in sync with what is actually in the player's bags:
 
 - **Food & Drink** (root ring): the best plain food, the best plain drink, and
