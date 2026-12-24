@@ -10,8 +10,8 @@
 //   node build.mjs --dry-run    show the version change without touching anything
 //
 // The archive contains everything the game loads (.toc and .lua) inside a
-// MisketRings/ folder, with dev docs, this script, the git metadata and the
-// previous archive excluded.
+// MisketRings/ folder, with dev docs, this script, repository assets, the git
+// metadata and the previous archive excluded.
 
 import { readFileSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -28,7 +28,10 @@ const ZIP_PATH = join(HERE, `${ADDON_NAME}.zip`);
 const EXCLUDES = [
   `${ADDON_NAME}/${ADDON_NAME}.zip`,
   `${ADDON_NAME}/AGENTS.md`,
+  `${ADDON_NAME}/DESCRIPTION.md`,
   `${ADDON_NAME}/README.md`,
+  `${ADDON_NAME}/assets`,
+  `${ADDON_NAME}/assets/*`,
   `${ADDON_NAME}/build.mjs`,
   `${ADDON_NAME}/.git`,
   `${ADDON_NAME}/.git/*`,

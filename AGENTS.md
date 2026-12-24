@@ -23,7 +23,9 @@ slices, and using items. The user binds keys in OPie's settings
 | `MisketRings.toc` | Addon metadata. Depends on OPie, one SavedVariable: `MisketRingsDB`. |
 | `MisketRings.lua` | The entire addon (~930 lines, single file by design). |
 | `build.mjs` | Dev tooling — bumps the version in the `.toc` and builds the publish archive (`node build.mjs`). |
-| `MisketRings.zip` | The publish archive — rebuilt before each release, always kept in this folder. |
+| `MisketRings.zip` | The publish archive — rebuilt before each release, always kept in this folder (git-ignored). |
+| `assets/icon.jpeg` | Addon icon for the project listing (not shipped in the publish archive). |
+| `DESCRIPTION.md` | Project description for the CurseForge page. |
 | `AGENTS.md` | This guide. |
 
 There are no tests. Publishing uses `node build.mjs` (see Publishing below). Verification is in-game:

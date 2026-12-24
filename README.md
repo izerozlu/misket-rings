@@ -47,7 +47,9 @@ MisketRings never uses items itself. OPie handles opening the rings, picking sli
 | `MisketRings.lua` | The entire addon in a single file. |
 | `AGENTS.md` | Development notes and design decisions. |
 | `build.mjs` | Development tooling — bumps the version in the `.toc` and builds the publish archive (`node build.mjs`). |
-| `MisketRings.zip` | Publish archive containing only the `.toc` and `.lua` inside a `MisketRings/` folder. |
+| `MisketRings.zip` | Publish archive containing only the `.toc` and `.lua` inside a `MisketRings/` folder (git-ignored). |
+| `assets/icon.jpeg` | Addon icon for the project listing. |
+| `DESCRIPTION.md` | Project description for the CurseForge page. |
 
 ## Development
 
