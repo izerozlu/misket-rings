@@ -86,6 +86,8 @@ local CAMP_ITEMS = {
 	{ id = 279982, name = "Iron Oven", kind = "feature" },
 	{ id = 279951, name = "Plague Doctor's Laboratory", kind = "feature" },
 	{ id = 279959, name = "Loom", kind = "feature" },
+	-- camp extras below
+	{ id = 211527, name = "Cozy Sleeping Bag", kind = "feature" },
 }
 
 local CAMP_KIND, CAMP_BYNAME = {}, {}
