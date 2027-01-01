@@ -559,6 +559,165 @@ local DRINK_PRIORITY = {
 	{ id = 252031, buff = false }, -- crispSpringWater
 }
 
+-- Forever restore values for plain food and drink, keyed by item ID. Items
+-- with the same key are equally valued consumables; BestFromList uses this
+-- to finish the smallest stack first among equal picks. Values come from the
+-- same AutoPotion Forever item tables as the priority lists above.
+local ITEM_RESTORE = {
+	[117] = "hp=75.6", -- Tough Jerky
+	[159] = "mp=190.8", -- Refreshing Spring Water
+	[414] = "hp=306.6", -- Dalaran Sharp
+	[422] = "hp=691.2", -- Dwarven Mild
+	[961] = "hp=75.6", -- Healing Herb
+	[1113] = "hp=306.6", -- Conjured Bread
+	[1114] = "hp=691.2", -- Conjured Rye
+	[1179] = "mp=546", -- Ice Cold Milk
+	[1205] = "mp=1046.4", -- Melon Juice
+	[1326] = "hp=306.6", -- Sauteed Sunfish
+	[1401] = "hp=30,mp=60", -- Green Tea Leaf
+	[1487] = "hp=1096.2", -- Conjured Pumpernickel
+	[1645] = "mp=2490", -- Moonberry Juice
+	[1707] = "hp=1096.2", -- Stormwind Brie
+	[1708] = "mp=1679.4", -- Sweet Nectar
+	[2070] = "hp=75.6", -- Darnassian Bleu
+	[2136] = "mp=1046.4", -- Conjured Purified Water
+	[2287] = "hp=306.6", -- Haunch of Meat
+	[2288] = "mp=546", -- Conjured Fresh Water
+	[2679] = "hp=75.6", -- Charred Wolf Meat
+	[3448] = "hp=294,mp=294", -- Senggin Root
+	[3770] = "hp=691.2", -- Mutton Chop
+	[3771] = "hp=1096.2", -- Wild Hog Shank
+	[3772] = "mp=1679.4", -- Conjured Spring Water
+	[3927] = "hp=1740", -- Fine Aged Cheddar
+	[4536] = "hp=75.6", -- Shiny Red Apple
+	[4537] = "hp=306.6", -- Tel'Abim Banana
+	[4538] = "hp=691.2", -- Snapvine Watermelon
+	[4539] = "hp=1096.2", -- Goldenbark Apple
+	[4540] = "hp=75.6", -- Tough Hunk of Bread
+	[4541] = "hp=306.6", -- Freshly Baked Bread
+	[4542] = "hp=691.2", -- Moist Cornbread
+	[4544] = "hp=1096.2", -- Mulgore Spice Bread
+	[4599] = "hp=1740", -- Cured Ham Steak
+	[4601] = "hp=1740", -- Soft Banana Bread
+	[4602] = "hp=1740", -- Moon Harvest Pumpkin
+	[4604] = "hp=75.6", -- Forest Mushroom Cap
+	[4605] = "hp=306.6", -- Red-speckled Mushroom
+	[4606] = "hp=691.2", -- Spongy Morel
+	[4607] = "hp=1096.2", -- Delicious Cave Mold
+	[4608] = "hp=1740", -- Raw Black Truffle
+	[4656] = "hp=75.6", -- Small Pumpkin
+	[4791] = "mp=1679.4", -- Enchanted Water
+	[5057] = "hp=75.6", -- Ripe Watermelon
+	[5066] = "hp=306.6", -- Fissure Plant
+	[5349] = "hp=75.6", -- Conjured Muffin
+	[5350] = "mp=190.8", -- Conjured Water
+	[5473] = "hp=294", -- Scorpid Surprise
+	[5478] = "hp=691.2", -- Dig Rat Stew
+	[5525] = "hp=75.6", -- Boiled Clams
+	[5526] = "hp=306.6", -- Clam Chowder
+	[6299] = "hp=39", -- Sickly Looking Fish
+	[6807] = "hp=1096.2", -- Frog Leg Stew
+	[7097] = "hp=75.6", -- Leg Meat
+	[7228] = "hp=691.2", -- Tigule's Strawberry Ice Cream
+	[8075] = "hp=1740", -- Conjured Sourdough
+	[8076] = "hp=2688", -- Conjured Sweet Roll
+	[8077] = "mp=2490", -- Conjured Mineral Water
+	[8078] = "mp=3666", -- Conjured Sparkling Water
+	[8079] = "mp=5250", -- Conjured Crystal Water
+	[8766] = "mp=3666", -- Morning Glory Dew
+	[8932] = "hp=2688", -- Alterac Swiss
+	[8948] = "hp=2688", -- Dried King Bolete
+	[8950] = "hp=2688", -- Homemade Cherry Pie
+	[8952] = "hp=2688", -- Roasted Quail
+	[8953] = "hp=2688", -- Deep Fried Plantains
+	[9451] = "mp=1046.4", -- Bubbling Water
+	[9681] = "hp=1740", -- Grilled King Crawler Legs
+	[11109] = "hp=39", -- Special Chicken Feed
+	[11415] = "hp=2688", -- Mixed Berries
+	[11444] = "hp=2688", -- Grim Guzzler Boar
+	[11951] = "hp=1000", -- Whipper Root Tuber
+	[12238] = "hp=306.6", -- Darkshore Grouper
+	[12763] = "hp=2688", -- Un'Goro Etherfruit
+	[13546] = "hp=1740", -- Bloodbelly Fish
+	[13724] = "hp=2688,mp=4410", -- Enriched Manna Biscuit
+	[13755] = "hp=1096.2", -- Winter Squid
+	[13893] = "hp=1740", -- Large Raw Mightfish
+	[16166] = "hp=75.6", -- Bean Soup
+	[16167] = "hp=306.6", -- Versicolor Treat
+	[16168] = "hp=1740", -- Heaven Peach
+	[16169] = "hp=1096.2", -- Wild Ricecake
+	[16170] = "hp=691.2", -- Steamed Mandu
+	[16171] = "hp=2688", -- Shinsollo
+	[16766] = "hp=1740", -- Undermine Clam Chowder
+	[17119] = "hp=306.6", -- Deeprun Rat Kabob
+	[17344] = "hp=75.6", -- Candy Cane
+	[17404] = "mp=546", -- Blended Bean Brew
+	[17406] = "hp=306.6", -- Holiday Cheesewheel
+	[17407] = "hp=1096.2", -- Graccu's Homemade Meat Pie
+	[17408] = "hp=1740", -- Spicy Beefstick
+	[18255] = "hp=1740", -- Runn Tum Tuber
+	[18300] = "mp=5250", -- Hyjal Nectar
+	[18632] = "hp=1096.2", -- Moonbrook Riot Taffy
+	[18633] = "hp=306.6", -- Styleen's Sour Suckerpop
+	[18635] = "hp=1740", -- Bellara's Nutterbar
+	[19223] = "hp=75.6", -- Darkmoon Dog
+	[19224] = "hp=1096.2", -- Red Hot Wings
+	[19225] = "hp=2688", -- Deep Fried Candybar
+	[19299] = "mp=1046.4", -- Fizzy Faire Drink
+	[19300] = "mp=2490", -- Bottled Winterspring Water
+	[19301] = "hp=5514,mp=4410", -- Alterac Manna Biscuit
+	[19304] = "hp=306.6", -- Spiced Beef Jerky
+	[19305] = "hp=691.2", -- Pickled Kodo Foot
+	[19306] = "hp=1740", -- Crunchy Frog
+	[19696] = "hpPct=50", -- Harvest Bread
+	[19994] = "hpPct=50", -- Harvest Fruit
+	[19995] = "hpPct=50", -- Harvest Boar
+	[19996] = "hpPct=50", -- Harvest Fish
+	[20031] = "hp=3186,mp=4410", -- Essence Mango
+	[20516] = "hpPct=48", -- Bobbing Apple
+	[21030] = "hp=1740", -- Darnassus Kimchi Pie
+	[21031] = "hp=2688", -- Cabbage Kimchi
+	[21033] = "hp=2688", -- Radish Kimchi
+	[21215] = "hpPct=100", -- Graccu's Mince Meat Fruitcake
+	[21235] = "hpPct=50", -- Winter Veil Roast
+	[21552] = "hp=1740", -- Striped Yellowtail
+	[22324] = "hp=2688", -- Winter Kimchi
+	[22895] = "hp=3978", -- Conjured Cinnamon Roll
+	[23160] = "hp=2688", -- Friendship Bread
+	[23172] = "hpPct=100", -- Refreshing Red Apple
+	[231778] = "mp=6378", -- Mountain Spring Water
+	[248613] = "hp=691.2", -- Lightning in a Bottle
+	[249796] = "hp=1740", -- Hyjal Berries
+	[250081] = "hp=2688", -- Clam Linguine
+	[252022] = "hp=75.6", -- Galestrider Jerky
+	[252023] = "hp=75.6", -- Zaalanarr Sharp
+	[252026] = "hp=306.6", -- Gustberry Pie
+	[252027] = "mp=546", -- Gustberry Juice
+	[252028] = "hp=75.6", -- Fresh Gustberry Bread
+	[252029] = "hp=306.6", -- Hippogryph Flank
+	[252030] = "hp=306.6", -- Pungent Skycheddar
+	[252031] = "mp=190.8", -- Crisp Spring Water
+	[252032] = "hp=306.6", -- Red Delicious Stormapple
+	[260623] = "hp=1096.2", -- Candied Fruit Sampler
+	[260624] = "hp=1740", -- Pristine Peach
+	[260625] = "hp=1740", -- Garnished Rice Cake
+	[260627] = "hp=2688", -- Savory Shen'dralar Steak
+	[260628] = "hp=2688", -- Stuffed Pumpkin
+	[262433] = "hp=5514,mp=5514", -- Ketharas' Hyjal Stew
+	[267474] = "hp=75.6", -- Galeswept Forestshroom
+	[278117] = "hp=306.6", -- Hard Boiled Eggs
+	[278118] = "hp=1096.2", -- Rich Broth
+	[278119] = "hp=75.6", -- Bread with Butter
+	[278120] = "hp=1096.2", -- Fruit Platter
+	[278121] = "hp=691.2", -- Smoked Sausage
+	[278122] = "hp=2688", -- Carrot Salad
+	[278265] = "hp=39", -- Nutritious Slime Sludge
+	[278569] = "hp=75.6", -- Yesterday's Leftovers
+	[282018] = "hpPct=100,mpPct=100", -- Restorative Bread
+	[287963] = "hp=2688", -- Roasted Quail
+	[287964] = "mp=2934", -- Morning Glory Dew
+}
+
 -- Slice colors by item name keyword. Applied with OPie.UI:SetDisplayOptions.
 local COLOR_PATTERNS = {
     {"water", .35,.55,.95}, {"juice", .45,.72,.95}, {"milk", .92,.90,.85},
@@ -631,27 +790,182 @@ end
 -- sees props.name in the OPie settings and binds a key to each ring there.
 -- tokenPrefix keeps slice tokens distinct per ring: OPie requires entry
 -- tokens to be unique across all rings.
-local rootRing = { key = "MisketRingsFoodDrink", title = "Food & Drink", colID = nil, data = {}, lastSig = "", tokenPrefix = "MRF" }
-local buffRing = { key = "MisketRingsBuffFood", title = "Buff Food", colID = nil, data = {}, lastSig = "", nestedID = nil, tokenPrefix = "MRB" }
-local campRing = { key = "MisketRingsCamping", title = "Camping", colID = nil, data = {}, lastSig = "", tokenPrefix = "MRC" }
+local rootRing = { id = "food", key = "MisketRingsFoodDrink", title = "MisketRing: Food & Drink", colID = nil, data = {}, lastSig = "", tokenPrefix = "MRF" }
+local buffRing = { id = "buff", key = "MisketRingsBuffFood", title = "MisketRing: Buff Food", colID = nil, data = {}, lastSig = "", nestedID = nil, tokenPrefix = "MRB" }
+local campRing = { id = "camp", key = "MisketRingsCamping", title = "MisketRing: Camping", colID = nil, data = {}, lastSig = "", tokenPrefix = "MRC" }
+local ALL_RINGS = { rootRing, buffRing, campRing }
+local RING_ALIASES = {
+    food = rootRing, fooddrink = rootRing, root = rootRing,
+    buff = buffRing, bufffood = buffRing,
+    camp = campRing, camping = campRing,
+}
 
--- The first item of a priority list that is in the bags. Buff food entries
--- are skipped; they are listed separately from the bag scan. notID leaves
--- out one item, so the best drink is never the same item as the best food.
-local function BestFromList(list, notID)
-    for _, e in ipairs(list) do
-        if not e.buff and e.id ~= notID and (GetItemCountCompat(e.id) or 0) > 0 then
-            return e.id
+-- Player customizations live in MisketRingsDB.custom[ring.id]:
+--   added  = ordered list of item IDs pinned into the ring
+--   hidden = item ID -> true for auto-detected items removed from the ring
+local function RingCustom(ring)
+    if not db then
+        return {}, {}
+    end
+    db.custom = type(db.custom) == "table" and db.custom or {}
+    local custom = db.custom[ring.id]
+    if type(custom) ~= "table" then
+        custom = {}
+        db.custom[ring.id] = custom
+    end
+    if type(custom.added) ~= "table" then custom.added = {} end
+    if type(custom.hidden) ~= "table" then custom.hidden = {} end
+    return custom.added, custom.hidden
+end
+
+local function NormalizeCustomData()
+    db.custom = type(db.custom) == "table" and db.custom or {}
+    for _, ring in ipairs(ALL_RINGS) do
+        local custom = db.custom[ring.id]
+        if type(custom) ~= "table" then
+            custom = {}
+            db.custom[ring.id] = custom
+        end
+        local added, seen = {}, {}
+        if type(custom.added) == "table" then
+            for _, id in ipairs(custom.added) do
+                id = tonumber(id)
+                if id and not seen[id] then
+                    seen[id] = true
+                    added[#added + 1] = id
+                end
+            end
+        end
+        custom.added = added
+        local hidden = {}
+        if type(custom.hidden) == "table" then
+            for k, v in pairs(custom.hidden) do
+                local id = tonumber(k)
+                if id and v then
+                    hidden[id] = true
+                end
+            end
+        end
+        custom.hidden = hidden
+        for _, id in ipairs(added) do
+            hidden[id] = nil
         end
     end
 end
 
--- Root ring: best plain food, best plain drink, and the nested buff food
--- ring. Nothing else goes in the root ring.
-local function BuildContent()
-    local bestFood = BestFromList(FOOD_PRIORITY)
-    local bestDrink = BestFromList(DRINK_PRIORITY, bestFood)
-    return bestFood, bestDrink, ScanBags()
+-- Resolves a ring argument for the slash commands (case/spacing insensitive).
+local function ResolveRing(arg)
+    if not arg then
+        return nil
+    end
+    local key = arg:lower():gsub("[^%w]", "")
+    return RING_ALIASES[key]
+end
+
+-- Builds the slice entry for an item the player pinned into a ring.
+local function MakeCustomEntry(ring, itemID)
+    local name = GetItemInfoCompat(itemID) or ("Item " .. itemID)
+    if ring == campRing then
+        return { id = itemID, name = name, kind = ClassifyCampItem(itemID) or "feature", camp = true }
+    end
+    local kind = ClassifyItem(itemID)
+    if ring == buffRing then
+        return { id = itemID, name = name, kind = kind or "buff" }
+    end
+    return { id = itemID, name = name, kind = kind or "plain" }
+end
+
+-- The first item of a priority list that is in the bags. Buff food entries
+-- are skipped; they are listed separately from the bag scan. notID leaves
+-- out one item, so the best drink is never the same item as the best food.
+-- hidden skips items the player removed from the ring. Among owned items
+-- with the same restore value as the first pick, the smallest count wins so
+-- that stack is finished first.
+local function BestFromList(list, notID, hidden)
+    local bestID, bestCount, bestValue
+    for _, e in ipairs(list) do
+        if not e.buff and e.id ~= notID and not (hidden and hidden[e.id]) then
+            local count = GetItemCountCompat(e.id) or 0
+            if count > 0 then
+                local value = ITEM_RESTORE[e.id]
+                if not bestID then
+                    if not value then
+                        return e.id
+                    end
+                    bestID, bestCount, bestValue = e.id, count, value
+                elseif value == bestValue and count < bestCount then
+                    bestID, bestCount = e.id, count
+                end
+            end
+        end
+    end
+    return bestID
+end
+
+-- Current contents of all rings after applying bag scans and player
+-- customizations. Root items do not include the nested buff ring slice yet;
+-- Refresh appends that once the buff ring's action slot exists.
+local function BuildRingLists()
+    local _, rootHidden = RingCustom(rootRing)
+    local _, buffHidden = RingCustom(buffRing)
+    local _, campHidden = RingCustom(campRing)
+
+    local bestFood = BestFromList(FOOD_PRIORITY, nil, rootHidden)
+    local bestDrink = BestFromList(DRINK_PRIORITY, bestFood, rootHidden)
+    local _, buff, camp = ScanBags()
+
+    local buffList, buffSeen = {}, {}
+    for _, entry in ipairs(buff) do
+        if not buffHidden[entry.id] and entry.id ~= bestFood and entry.id ~= bestDrink
+            and not buffSeen[entry.id] then
+            buffSeen[entry.id] = true
+            buffList[#buffList + 1] = entry
+        end
+    end
+    local buffAdded = RingCustom(buffRing)
+    for _, itemID in ipairs(buffAdded) do
+        if not buffHidden[itemID] and not buffSeen[itemID] then
+            buffSeen[itemID] = true
+            buffList[#buffList + 1] = MakeCustomEntry(buffRing, itemID)
+        end
+    end
+
+    local campList, campSeen = {}, {}
+    for _, entry in ipairs(camp) do
+        if not campHidden[entry.id] and not campSeen[entry.id] then
+            campSeen[entry.id] = true
+            campList[#campList + 1] = entry
+        end
+    end
+    local campAdded = RingCustom(campRing)
+    for _, itemID in ipairs(campAdded) do
+        if not campHidden[itemID] and not campSeen[itemID] then
+            campSeen[itemID] = true
+            campList[#campList + 1] = MakeCustomEntry(campRing, itemID)
+        end
+    end
+
+    local rootList, rootSeen = {}, {}
+    local function AddRoot(entry)
+        if not rootSeen[entry.id] then
+            rootSeen[entry.id] = true
+            rootList[#rootList + 1] = entry
+        end
+    end
+    if bestFood then
+        AddRoot({ id = bestFood, name = GetItemInfoCompat(bestFood) or ("Item " .. bestFood), kind = "plain" })
+    end
+    if bestDrink then
+        AddRoot({ id = bestDrink, name = GetItemInfoCompat(bestDrink) or ("Item " .. bestDrink), kind = "plain" })
+    end
+    local rootAdded = RingCustom(rootRing)
+    for _, itemID in ipairs(rootAdded) do
+        if not rootHidden[itemID] then
+            AddRoot(MakeCustomEntry(rootRing, itemID))
+        end
+    end
+
+    return rootList, buffList, campList, bestFood, bestDrink
 end
 
 -- Pushes the slice list to OPie. Slice tokens stay stable per item ID, so
@@ -733,7 +1047,7 @@ local function Refresh()
 
     -- Only push updates when the item lists changed. Bag events fire often,
     -- and each update rewrites secure attributes.
-    local bestFood, bestDrink, plain, buff, camp = BuildContent()
+    local rootItems, buffList, campList, bestFood, bestDrink = BuildRingLists()
 
     -- The buff ring must be registered before the root ring asks for its
     -- "ring" action slot, so create it first. If the slot lookup fails, the
@@ -748,12 +1062,9 @@ local function Refresh()
 
     -- One item type is shown once. If a buff food is also the best pick, it
     -- stays only in the root ring: two rings may not share slice tokens.
-    local buffList, buffIds = {}, {}
-    for _, entry in ipairs(buff) do
-        if entry.id ~= bestFood and entry.id ~= bestDrink then
-            buffList[#buffList + 1] = entry
-            buffIds[#buffIds + 1] = entry.id
-        end
+    local buffIds = {}
+    for _, entry in ipairs(buffList) do
+        buffIds[#buffIds + 1] = entry.id
     end
     local buffSig = table.concat(buffIds, ",")
     if buffSig ~= buffRing.lastSig then
@@ -764,18 +1075,20 @@ local function Refresh()
         end
     end
 
-    local rootSig = (bestFood or 0) .. "," .. (bestDrink or 0) .. "," .. (buffRing.nestedID or 0)
+    local rootSlices = {}
+    for _, entry in ipairs(rootItems) do
+        rootSlices[#rootSlices + 1] = entry
+    end
+    if buffRing.nestedID then
+        rootSlices[#rootSlices + 1] = { nested = true }
+    end
+    local rootIds = {}
+    for _, entry in ipairs(rootItems) do
+        rootIds[#rootIds + 1] = entry.id
+    end
+    rootIds[#rootIds + 1] = buffRing.nestedID or 0
+    local rootSig = table.concat(rootIds, ",")
     if rootSig ~= rootRing.lastSig then
-        local rootSlices = {}
-        if bestFood then
-            rootSlices[#rootSlices + 1] = { id = bestFood, name = GetItemInfoCompat(bestFood), kind = "plain" }
-        end
-        if bestDrink then
-            rootSlices[#rootSlices + 1] = { id = bestDrink, name = GetItemInfoCompat(bestDrink), kind = "plain" }
-        end
-        if buffRing.nestedID then
-            rootSlices[#rootSlices + 1] = { nested = true }
-        end
         if SyncRing(rootRing, rootSlices) then
             rootRing.lastSig = rootSig
         else
@@ -785,12 +1098,12 @@ local function Refresh()
 
     -- Camping ring: campfire kits first, then every camp feature in the bags.
     local campIds = {}
-    for _, entry in ipairs(camp) do
+    for _, entry in ipairs(campList) do
         campIds[#campIds + 1] = entry.id
     end
     local campSig = table.concat(campIds, ",")
     if campSig ~= campRing.lastSig then
-        if SyncRing(campRing, camp) then
+        if SyncRing(campRing, campList) then
             campRing.lastSig = campSig
         else
             complete = false
@@ -819,6 +1132,7 @@ frameEvents:SetScript("OnEvent", function(_, event, arg1)
         -- Banked camping items show in the Camping ring by default, muted;
         -- /misket bankcamping toggles this.
         db.bankCamping = db.bankCamping ~= false
+        NormalizeCustomData()
         RemoveOldRings()
         frameEvents:RegisterEvent("BAG_UPDATE_DELAYED")
         frameEvents:RegisterEvent("GET_ITEM_INFO_RECEIVED")
@@ -852,9 +1166,228 @@ frameEvents:SetScript("OnUpdate", function(_, elapsed)
     end
 end)
 
+-- Customization commands -----------------------------------------------------
+
+-- Resolves the item argument of add/remove: numeric ID, item link, or an
+-- item name from any bag, bank, or the known camping item table.
+local function ResolveItemArg(arg)
+    if not arg or arg == "" then
+        return nil
+    end
+    local id = tonumber(arg) or tonumber(arg:match("item:(%d+)"))
+    if id then
+        return id
+    end
+    local query = arg:lower()
+    local exact, partial, seen = {}, {}, {}
+    for bag = -2, math.max(BAG_COUNT, REAGENT_BAG, 13) do
+        for slot = 1, BagSlots(bag) do
+            local itemID = GetSlotItem(bag, slot)
+            if itemID and not seen[itemID] then
+                seen[itemID] = true
+                local name = GetItemInfoCompat(itemID)
+                if name then
+                    local lname = name:lower()
+                    if lname == query then
+                        exact[#exact + 1] = itemID
+                    elseif lname:find(query, 1, true) then
+                        partial[#partial + 1] = itemID
+                    end
+                end
+            end
+        end
+    end
+    if #exact == 1 then
+        return exact[1]
+    end
+    if #exact > 1 then
+        return nil, exact
+    end
+    if #partial == 1 then
+        return partial[1]
+    end
+    if #partial > 1 then
+        return nil, partial
+    end
+    for _, entry in ipairs(CAMP_ITEMS) do
+        if entry.name:lower() == query then
+            return entry.id
+        end
+    end
+    return nil
+end
+
+local function ItemLabel(itemID)
+    return (GetItemInfoCompat(itemID) or ("Item " .. itemID)) .. " (" .. itemID .. ")"
+end
+
+local function ParseCustomArgs(rest)
+    local ringArg, itemArg = rest:match("^(%S+)%s+(.+)$")
+    return ResolveRing(ringArg), itemArg
+end
+
+local function FindRingEntry(ring, itemID)
+    local rootList, buffList, campList = BuildRingLists()
+    local list = ring == rootRing and rootList or ring == buffRing and buffList or campList
+    for _, entry in ipairs(list) do
+        if entry.id == itemID then
+            return entry
+        end
+    end
+end
+
+local function PrintItemMatches(arg, matches)
+    local labels = {}
+    for i, itemID in ipairs(matches) do
+        if i > 6 then
+            labels[#labels + 1] = "..."
+            break
+        end
+        labels[#labels + 1] = ItemLabel(itemID)
+    end
+    print(CHAT_PREFIX .. ('"%s" matches several items: %s. Use the item ID or a longer name.'):format(
+        arg, table.concat(labels, ", ")))
+end
+
+local function PrintCustomUsage()
+    print(CHAT_PREFIX .. "customize: /misket add <food|buff|camp> <item>")
+    print(CHAT_PREFIX .. "        /misket remove <food|buff|camp> <item>")
+    print(CHAT_PREFIX .. "<item> is an item ID, an item link, or a name from your bags. food = Food & Drink, buff = Buff Food, camp = Camping.")
+    print(CHAT_PREFIX .. "/misket custom lists your changes; /misket reset [food|buff|camp] clears them.")
+end
+
+local function HandleCustomAdd(rest)
+    local ring, itemArg = ParseCustomArgs(rest)
+    if not ring or not itemArg then
+        PrintCustomUsage()
+        return
+    end
+    local itemID, matches = ResolveItemArg(itemArg)
+    if not itemID then
+        if matches then
+            PrintItemMatches(itemArg, matches)
+        else
+            print(CHAT_PREFIX .. ('could not find item "%s". Use an item ID, an item link, or a name from your bags.'):format(itemArg))
+        end
+        return
+    end
+    local name = GetItemInfoCompat(itemID) or ("Item " .. itemID)
+    local added, hidden = RingCustom(ring)
+    if FindRingEntry(ring, itemID) then
+        print(CHAT_PREFIX .. ("%s (%d) is already in %s."):format(name, itemID, ring.title))
+        return
+    end
+    for i = #added, 1, -1 do
+        if added[i] == itemID then
+            table.remove(added, i)
+        end
+    end
+    added[#added + 1] = itemID
+    hidden[itemID] = nil
+    ring.lastSig = ""
+    SafeRefresh()
+    print(CHAT_PREFIX .. ("added %s (%d) to %s."):format(name, itemID, ring.title))
+end
+
+local function HandleCustomRemove(rest)
+    local ring, itemArg = ParseCustomArgs(rest)
+    if not ring or not itemArg then
+        PrintCustomUsage()
+        return
+    end
+    local itemID, matches = ResolveItemArg(itemArg)
+    if not itemID then
+        if matches then
+            PrintItemMatches(itemArg, matches)
+        else
+            print(CHAT_PREFIX .. ('could not find item "%s". Use an item ID, an item link, or a name from your bags.'):format(itemArg))
+        end
+        return
+    end
+    local name = GetItemInfoCompat(itemID) or ("Item " .. itemID)
+    if not FindRingEntry(ring, itemID) then
+        print(CHAT_PREFIX .. ("%s (%d) is not in %s."):format(name, itemID, ring.title))
+        return
+    end
+    local added, hidden = RingCustom(ring)
+    for i = #added, 1, -1 do
+        if added[i] == itemID then
+            table.remove(added, i)
+        end
+    end
+    hidden[itemID] = true
+    ring.lastSig = ""
+    SafeRefresh()
+    print(CHAT_PREFIX .. ("removed %s (%d) from %s. (/misket reset %s restores defaults.)"):format(
+        name, itemID, ring.title, ring.id))
+end
+
+local function ResetCustomRing(ring)
+    local added, hidden = RingCustom(ring)
+    for i = #added, 1, -1 do
+        added[i] = nil
+    end
+    for k in pairs(hidden) do
+        hidden[k] = nil
+    end
+    ring.lastSig = ""
+end
+
+local function HandleCustomReset(rest)
+    if rest and rest ~= "" then
+        local ring = ResolveRing(rest)
+        if not ring then
+            print(CHAT_PREFIX .. ('unknown ring "%s". Use food, buff, or camp.'):format(rest))
+            return
+        end
+        ResetCustomRing(ring)
+        SafeRefresh()
+        print(CHAT_PREFIX .. ("customizations cleared for %s."):format(ring.title))
+        return
+    end
+    for _, ring in ipairs(ALL_RINGS) do
+        ResetCustomRing(ring)
+    end
+    SafeRefresh()
+    print(CHAT_PREFIX .. "all ring customizations cleared.")
+end
+
+local function HandleCustomList()
+    local any = false
+    for _, ring in ipairs(ALL_RINGS) do
+        local added, hidden = RingCustom(ring)
+        local parts = {}
+        if #added > 0 then
+            any = true
+            local labels = {}
+            for _, itemID in ipairs(added) do
+                labels[#labels + 1] = ItemLabel(itemID)
+            end
+            parts[#parts + 1] = "added " .. table.concat(labels, ", ")
+        end
+        local hiddenLabels = {}
+        for itemID in pairs(hidden) do
+            hiddenLabels[#hiddenLabels + 1] = ItemLabel(itemID)
+        end
+        table.sort(hiddenLabels)
+        if #hiddenLabels > 0 then
+            any = true
+            parts[#parts + 1] = "hidden " .. table.concat(hiddenLabels, ", ")
+        end
+        if #parts > 0 then
+            print(CHAT_PREFIX .. ring.title .. ": " .. table.concat(parts, "; ") .. ".")
+        end
+    end
+    if not any then
+        print(CHAT_PREFIX .. "no customizations. Use /misket add or /misket remove (see /misket help).")
+    end
+end
+
 -- /misket: quick look at what the rings hold right now.
 -- /misket bankcamping: toggle whether camping items stored in the bank show
 -- in the Camping ring (on by default, muted; usable only while at the bank).
+-- /misket add|remove <food|buff|camp> <item>: customize ring contents.
+-- /misket custom: list additions and removals. /misket reset [ring]: clear them.
 -- /misket debug [name]: show the bag scan decision for each item. The filter
 -- is a case-insensitive part of the item name or an item ID, for example
 -- /misket debug tent or /misket debug 279960. With a filter the sweep also
@@ -863,7 +1396,13 @@ end)
 SLASH_MISKETRINGS1 = "/misketrings"
 SLASH_MISKETRINGS2 = "/misket"
 SlashCmdList.MISKETRINGS = function(msg)
-    if msg and msg:match("^bankcamping") then
+    local cmd, rest = "", ""
+    if msg then
+        msg = msg:match("^%s*(.-)%s*$") or ""
+        cmd, rest = msg:match("^(%S+)%s*(.-)$")
+        cmd = (cmd or ""):lower()
+    end
+    if cmd == "bankcamping" then
         db.bankCamping = not db.bankCamping
         campRing.lastSig = ""
         SafeRefresh()
@@ -871,9 +1410,28 @@ SlashCmdList.MISKETRINGS = function(msg)
             db.bankCamping and "shown (usable while at the bank)" or "hidden"))
         return
     end
-    if msg and msg:match("^debug") then
-        local filter = msg:match("^debug%s+(.+)$")
-        filter = filter and filter:lower() or nil
+    if cmd == "add" then
+        HandleCustomAdd(rest)
+        return
+    end
+    if cmd == "remove" then
+        HandleCustomRemove(rest)
+        return
+    end
+    if cmd == "custom" or cmd == "customize" then
+        HandleCustomList()
+        return
+    end
+    if cmd == "reset" then
+        HandleCustomReset(rest)
+        return
+    end
+    if cmd == "help" or cmd == "?" then
+        PrintCustomUsage()
+        return
+    end
+    if cmd == "debug" then
+        local filter = rest ~= "" and rest:lower() or nil
         -- With a filter, sweep beyond the equipped bags too (keyring and the
         -- extra indices some clients use for reagent or bank bags) and print
         -- a slot count for every container, so a missing item shows where it
@@ -907,14 +1465,13 @@ SlashCmdList.MISKETRINGS = function(msg)
         end
         return
     end
-    local bestFood, bestDrink, plain, buff, camp = BuildContent()
+    local rootList, buffList, campList, bestFood, bestDrink = BuildRingLists()
     local nameOf = bestFood and GetItemInfoCompat(bestFood) or "none"
     local drinkOf = bestDrink and GetItemInfoCompat(bestDrink) or "none"
     local rootName = select(1, OPie:GetRingInfo(rootRing.key))
     local buffName = select(1, OPie:GetRingInfo(buffRing.key))
     local campName = select(1, OPie:GetRingInfo(campRing.key))
-    print(CHAT_PREFIX .. ("best food: %s, best drink: %s, buff food: %d types, camping items: %d."):format(
-        nameOf, drinkOf, buff and #buff or 0, camp and #camp or 0))
+    print(CHAT_PREFIX .. ("best food: %s, best drink: %s."):format(nameOf, drinkOf))
     print(CHAT_PREFIX .. ("ring %s (%s): %d slices, nested: %s."):format(
         rootName or rootRing.title .. " (not registered)", rootRing.key,
         rootRing.colID and #rootRing.data or 0, buffRing.key))

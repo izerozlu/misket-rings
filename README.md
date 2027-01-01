@@ -6,14 +6,15 @@ MisketRings never uses items itself. OPie handles opening the rings, picking sli
 
 ## Rings
 
-- **Food & Drink** (root ring): the best plain food, the best plain drink, and a nested slice that opens the Buff Food ring.
-- **Buff Food** (nested ring): every "Well Fed" style buff food in your bags.
-- **Camping** (standalone ring): campfire kits and camp features for the WoW Forever camping system, including items stored in the bank.
+- **Food & Drink** (root ring, alias `food`): the best plain food, the best plain drink, and a nested slice that opens the Buff Food ring. You can add or remove items yourself.
+- **Buff Food** (nested ring, alias `buff`): every "Well Fed" style buff food in your bags. You can add or remove items yourself.
+- **Camping** (standalone ring, alias `camp`): campfire kits and camp features for the WoW Forever camping system, including items stored in the bank. You can add or remove items yourself.
 
 ## Features
 
-- Best food and drink picks based on priority lists of what you own.
+- Best food and drink picks based on priority lists of what you own. When several owned items restore the same amount, the one with the smallest count is picked first so that stack is finished first.
 - Buff food and camping item detection from item data and use-spell descriptions.
+- Per-ring customization: add items by ID, item link, or bag/bank name, and remove auto-detected items. Customizations persist in `MisketRingsDB` across reloads. Removing the best food or drink pick falls through to the next best owned item.
 - Banked camping items shown muted (on by default), with carried copies taking precedence.
 - Slice tinting by keyword (drinks, meat, campfires, features, banked items).
 - Signature-based updates, with no ring updates during combat or in PvP instances.
@@ -36,8 +37,15 @@ MisketRings never uses items itself. OPie handles opening the rings, picking sli
 | Command | Description |
 | --- | --- |
 | `/misket` or `/misketrings` | Print the current status of the rings. |
+| `/misket add <ring> <item>` | Add an item to a ring (`food`, `buff`, or `camp`). `<item>` can be an item ID, item link, or bag/bank item name. |
+| `/misket remove <ring> <item>` | Remove an item from a ring (hides auto-detected items; best picks fall through to the next best owned item). |
+| `/misket custom` or `/misket customize` | List your additions and removals per ring. |
+| `/misket reset [ring]` | Clear customizations for one ring, or all rings if no ring is given. |
+| `/misket help` or `/misket ?` | Show customization usage. |
 | `/misket bankcamping` | Toggle whether camping items stored in the bank are shown. |
 | `/misket debug [filter]` | Dump the classification for each item. With a filter, also sweeps keyring and bank indices. |
+
+Ring names are case-insensitive and accept `food`/`fooddrink`/`root`, `buff`/`bufffood`, and `camp`/`camping`. Custom items appear after the auto-detected items; in Food & Drink the nested Buff Food slice stays last.
 
 ## Files
 
